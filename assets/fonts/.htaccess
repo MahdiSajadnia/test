@@ -1,0 +1,6 @@
+# فقط فایل فونت؛ اجرای هر اسکریپتی ممنوع
+<FilesMatch "\.(php|phtml|php5|phar|html?|js)$">
+    Require all denied
+</FilesMatch>
+php_flag engine off
+Options -Indexes

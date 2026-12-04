@@ -1,0 +1,37 @@
+# تنظیمات امنیتی پایه (Apache / XAMPP)
+Options -Indexes
+<FilesMatch "^(config\.php|README\.(txt|md)|\.htaccess)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+<FilesMatch "\.(sql|log|bak|old|zip|md)$">
+    Require all denied
+</FilesMatch>
+
+# آدرس‌های تمیز: /persons به‌جای /persons.php  و  /hamrahsara برای ورود مسئولان همراه‌سرا
+# (نیاز به mod_rewrite؛ اگر فعال نباشد خط‌های .php همچنان کار می‌کنند، فقط /hamrahsara باز نمی‌شود و باید app.php?app=hamrahsara بزنید)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # ۰) حذف صفحه قدیمی /form: هدایت امن آدرس‌های قدیمی به پاپ‌آپ افزودن یا ویرایش در صفحه پرونده
+    RewriteCond %{QUERY_STRING} (?:^|&)id=([0-9]+)(?:&|$)
+    RewriteRule ^form(\.php)?$ person.php?id=%1&edit=1 [R=301,L]
+    RewriteRule ^form(\.php)?$ persons.php?add=1 [R=301,L]
+    # ۱) درخواست بدون پسوند ← فایل .php هم‌نام (داخلی)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([A-Za-z0-9_\-/]+)$ $1.php [L,QSA]
+    # ۱-ب) /slug بدون فایل هم‌نام ← ورودی عمومیِ برنامه‌ی مستقل ماژول‌ها (مثل /hamrahsara)؛ slug ناشناخته در app.php خطای ۴۰۴ می‌گیرد
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php !-f
+    RewriteRule ^([a-z0-9_\-]+)$ app.php?app=$1 [L,QSA]
+    # ۲) لینک قدیمی /name.php (فقط GET مرورگر؛ نه api/tools و نه index) ← /name
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/[^\s?]*\.php[\s?]
+    RewriteCond %{REQUEST_URI} !/(api|tools|uploads)/
+    RewriteCond %{REQUEST_URI} !/index\.php$
+    RewriteCond %{REQUEST_URI} ^(.*)\.php$
+    RewriteRule ^ %1 [R=301,L,QSA]
+</IfModule>

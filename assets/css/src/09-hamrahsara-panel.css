@@ -1,0 +1,25 @@
+/* 24.1 — بدون زیرمنوی شناور هنگام هاور؛ زیرمنو فقط برای گروه فعلی دیده می‌شود */
+#side nav .wp-group:not(.current):hover > .wp-sub { display: none; }
+@media (max-width: 899px) { #side nav .wp-group.open > .wp-sub { display: block !important; } }
+
+/* پنل جدای همراه‌سرا (/hamrahsara) */
+.hs-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 18px; padding: 10px 22px; background: var(--surface); border-bottom: 1px solid var(--c-line); flex-wrap: wrap; }
+.hs-top .brand { margin: 0; padding: 0; }
+.hs-top .side-title small { display: block; font-weight: 500; font-size: 11.5px; color: var(--c-muted); }
+.hs-tabs { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.hs-tabs a { padding: 8px 14px; border-radius: 11px; color: var(--c-text); text-decoration: none; font-size: 14px; opacity: .85; }
+.hs-tabs a:hover { background: var(--c-bg); }
+.hs-tabs a.on { background: var(--c-tint); color: var(--c-primary); font-weight: 700; opacity: 1; }
+.hs-who { display: flex; align-items: center; gap: 10px; }
+.hs-main { max-width: 1180px; margin: 0 auto; padding: 22px 18px 60px; }
+@media (max-width: 640px) { .hs-top { padding: 10px 12px; gap: 10px; } .hs-main { padding: 14px 10px 50px; } .hs-who .nm { display: none; } }
+.hs-top .side-title { display: flex; flex-direction: column; gap: 0; }
+
+/* چت‌بات: دکمه‌ی لینک به صفحه‌ی لیست */
+.cb-links { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; }
+.cb-link { display: block; padding: 8px 12px; border-radius: 10px; background: var(--c-tint); color: var(--c-primary, #1d4ed8); font-size: 12.5px; font-weight: bold; text-decoration: none; border: 1px solid var(--c-line); }
+.cb-link:hover { filter: brightness(.97); }
+
+/* پاپ‌آپ‌ها: نوار دکمه‌ی ذخیره‌ی شناور و چسبیده به پایین پاپ‌آپ (حتی هنگام اسکرول فرم بلند) */
+.dlg-foot { position: sticky; bottom: 0; z-index: 3; margin: 14px -18px -18px; padding: 12px 18px; background: var(--surface, #fff); border-top: 1px solid var(--c-line); box-shadow: 0 -8px 18px -12px rgba(14,22,70,.35); }
+.dlg-foot .btn { margin: 0; width: 100%; }

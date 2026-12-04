@@ -1,0 +1,8 @@
+# فایل‌های ماژول‌ها فقط با module_page.php (و نقطه‌های ورود مجاز زیر) اجرا می‌شوند
+Options -Indexes
+<FilesMatch "\.(php|phtml|inc|sql|log|txt|md)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(ajax|print|cron)\.php$">
+    Require all granted
+</FilesMatch>

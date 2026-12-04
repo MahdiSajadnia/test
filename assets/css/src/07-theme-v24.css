@@ -1,0 +1,94 @@
+/* ==========================================================================
+   نسخه 24 — طراحی hamrahsara: نوار کناری روشن با آیکن، پس‌زمینه‌ی کرم، کارت‌های تخت، آیکن خروج
+   (رنگ شاخص همچنان آبی سازمانی است)
+   ========================================================================== */
+:root { --c-bg: #f5f4ef; --c-text: #12262b; --c-muted: #6f7b78; --c-line: #e6e3d9; --c-line-soft: #efece3; --surface: #fff; --surface-2: #faf9f5; --r: 16px;
+        --sh: 0 1px 2px rgba(18,38,43,.04), 0 8px 24px -16px rgba(18,38,43,.14); --c-tint: color-mix(in srgb, var(--c-primary) 10%, #fff); }
+body { background: var(--c-bg); color: var(--c-text); }
+svg.i { width: 19px; height: 19px; flex: none; }
+
+/* نوار کناری */
+#side { background: var(--surface); color: var(--c-text); border-left: 1px solid var(--c-line); padding: 22px 14px 16px; gap: 0; width: 248px; }
+#side a { color: inherit; }
+.brand { display: flex; align-items: center; gap: 11px; margin-bottom: 22px; }
+.brand .logo { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(145deg, var(--c-primary), var(--c-primary-dark)); display: grid; place-items: center; color: #fff; flex: none; box-shadow: 0 6px 14px -6px var(--c-primary); }
+.brand .logo svg { width: 20px; height: 20px; }
+.side-title { background: none !important; border: 0 !important; padding: 0 !important; min-height: 0; color: var(--c-text); font-size: 14px; font-weight: 800; line-height: 1.5; }
+#side nav { gap: 3px; flex: 1; }
+#side nav .wp-top { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 12px; color: var(--c-text); opacity: .85; font-weight: 500; font-size: 14px; letter-spacing: 0; }
+#side nav .wp-group:hover > .wp-top { background: var(--c-bg); color: var(--c-text); opacity: 1; }
+#side nav .wp-group.current > .wp-top { background: var(--c-tint); color: var(--c-primary); opacity: 1; font-weight: 700; }
+#side nav .wp-group.current > .wp-top::before { display: none; }
+#side nav .wp-sub a { color: var(--c-muted); }
+#side nav .wp-sub a:hover { color: var(--c-text); background: var(--c-bg); }
+#side nav .wp-sub a.cur { color: var(--c-primary); font-weight: 700; }
+#side nav .wp-group.current > .wp-sub { border-right: 1px solid var(--c-line); margin-right: 22px; }
+#side nav .wp-group:not(.current):hover > .wp-sub { background: var(--surface); border: 1px solid var(--c-line); box-shadow: 0 12px 30px -12px rgba(18,38,43,.25); }
+#side nav .wp-group:not(.current):hover > .wp-sub .wp-sub-title { color: var(--c-primary); }
+#side nav .wp-group.has-sub > .wp-top::after { margin-right: auto; }
+.side-info { border-top: 1px solid var(--c-line); color: var(--c-muted); padding-top: 12px; gap: 10px; }
+.themebtn { border: 1px solid var(--c-line); background: var(--surface-2); color: var(--c-text); border-radius: 10px; }
+.themebtn:hover { background: var(--c-bg); }
+#side-toggle { background: var(--surface); color: var(--c-text); border: 1px solid var(--c-line); box-shadow: var(--sh); border-radius: 10px; }
+#side-toggle:hover { background: var(--c-bg); }
+.side-closed #side-toggle { background: var(--surface); }
+
+/* کاربر + آیکن خروج */
+.me { display: flex; align-items: center; gap: 10px; }
+.me .av { width: 34px; height: 34px; border-radius: 50%; background: var(--c-tint); color: var(--c-primary); display: grid; place-items: center; font-weight: 800; flex: none; }
+.me .nm { font-weight: 600; font-size: 13.5px; color: var(--c-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me form { margin: 0 auto 0 0; display: grid; }
+.outbtn { background: none; border: 0; color: var(--c-muted); padding: 7px; border-radius: 9px; cursor: pointer; display: grid; }
+.outbtn:hover { background: var(--c-err-bg, #fee2e2); color: var(--c-err, #b91c1c); }
+
+/* کارت‌ها، آمار، جدول، دکمه‌ها */
+.card, .mcard, .tile, table, .metrics .m { background: var(--surface); }
+.card, .mcard { border: 1px solid var(--c-line); border-radius: var(--r); box-shadow: var(--sh); padding: 20px; }
+.mcard { border-top: 1px solid var(--c-line); }
+.tile { position: relative; overflow: hidden; border: 1px solid var(--c-line); border-radius: var(--r); box-shadow: var(--sh); text-align: right; padding: 16px 18px; }
+.tile::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 4px; background: var(--c-primary); }
+.tile:nth-child(4n+2)::before { background: var(--c-accent); } .tile:nth-child(4n+3)::before { background: #3b82c4; } .tile:nth-child(4n)::before { background: #e0685f; }
+.tile b { font-size: 28px; font-weight: 800; color: var(--c-text); }
+.metrics .m { background: var(--surface-2); border: 1px solid var(--c-line-soft); border-radius: 12px; }
+table { border: 1px solid var(--c-line); border-radius: 14px; overflow: hidden; border-collapse: separate; border-spacing: 0; }
+th { background: var(--surface-2); color: var(--c-muted); font-weight: 600; }
+tbody tr:hover td { background: var(--surface-2); }
+.btn { border-radius: 11px; box-shadow: none; font-weight: 600; }
+.chip { background: var(--surface); border-color: var(--c-line); }
+.error, .ok { border-radius: 12px; }
+input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { border-color: var(--c-line); background: var(--surface); }
+
+/* تم تیره (پالت hamrahsara با آبی سازمانی) */
+:root[data-theme=dark] { --c-bg: #0e1416; --c-text: #e6eeec; --c-muted: #8da19e; --c-line: #263539; --c-line-soft: #1f2d31; --surface: #162023; --surface-2: #1b2629; --c-tint: #16233f; --c-primary: #4b66d6; --c-primary-dark: #8fa6ff; }
+:root[data-theme=dark] .brand .logo { color: #fff; }
+:root[data-theme=dark] #side nav .wp-group.current > .wp-top, :root[data-theme=dark] #side nav .wp-sub a.cur, :root[data-theme=dark] .me .av { color: #a9baff; }
+:root[data-theme=dark] .side-title, :root[data-theme=dark] .tile b { color: var(--c-text); }
+:root[data-theme=dark] th { color: var(--c-muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --c-bg: #0e1416; --c-text: #e6eeec; --c-muted: #8da19e; --c-line: #263539; --c-line-soft: #1f2d31; --surface: #162023; --surface-2: #1b2629; --c-tint: #16233f; --c-primary: #4b66d6; --c-primary-dark: #8fa6ff; }
+  :root:not([data-theme=light]) #side nav .wp-group.current > .wp-top, :root:not([data-theme=light]) .me .av { color: #a9baff; }
+  :root:not([data-theme=light]) .tile b, :root:not([data-theme=light]) .side-title { color: var(--c-text); } }
+
+@media (max-width: 899px) { #side { width: 270px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* 24 — اصلاحات: کارت‌های آمار جدا از هم، بدون گرادینت/نقش قبلی */
+.brand { padding-right: 46px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; background: none !important; border: 0 !important; box-shadow: none !important; overflow: visible; }
+:root .tiles::before { display: none; }
+.tiles .tile { text-align: right; border: 1px solid var(--c-line); border-right: 1px solid var(--c-line); border-radius: var(--r); background: var(--surface); box-shadow: var(--sh); }
+.tiles .tile b, .tiles .tile span { text-align: right; }
+.tile b, :root[data-theme=dark] .tile b { background: none; -webkit-text-fill-color: currentColor; color: var(--c-text); font-size: 28px; letter-spacing: 0; }
+.tile span, :root[data-theme=dark] .tile span { color: var(--c-muted); font-weight: 500; }
+.metrics .m b, :root[data-theme=dark] .metrics .m b { color: var(--c-text); }
+.card, .box, .mcard, .wrap, .searchbar, :root[data-theme=dark] .card, :root[data-theme=dark] .box, :root[data-theme=dark] .mcard, :root[data-theme=dark] .wrap, :root[data-theme=dark] .searchbar { box-shadow: var(--sh); }
+body, :root[data-theme=dark] body, :root:not([data-theme=light]) body { background-image: none; background-color: var(--c-bg); }
+.side-info { background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; padding: 12px 4px 0; color: var(--c-muted); }
+.si-row { color: var(--c-muted); }
+.themebtn { color: var(--c-text); }
+.btn, .dlbtn { background: var(--c-primary); background-image: none; }
+.btn:hover { background: var(--c-primary-dark); }
+:root[data-theme=dark] .btn:hover { background: #5b76e6; }
+.side-title { text-shadow: none; }
+select, :root[data-theme=dark] select, :root:not([data-theme=light]) select { background-repeat: no-repeat; background-position: 12px center; background-size: 12px 8px; }
+.brand { padding-right: 46px; }
+.hsbar { height: 6px; border-radius: 6px; background: var(--c-line-soft); margin-top: 4px; overflow: hidden; } .hsbar i { display: block; height: 100%; background: var(--c-primary); border-radius: 6px; }

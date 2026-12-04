@@ -1,0 +1,82 @@
+/* =====================================================================
+   نسخه 23.2 — «لوکس»: نوار کناری بدون نقش، خط طلایی ظریف، درخشش آبی، کنتراست تم تیره
+   ===================================================================== */
+:root { --gold: #f2b544; --gold-soft: color-mix(in srgb, var(--gold) 55%, transparent); }
+
+/* ----- نوار کناری: سرمه‌ای عمیق + نور آبی از بالا + یک جرقه‌ی طلایی؛ بدون نقش تکراری ----- */
+#side { background:
+          radial-gradient(130% 55% at 100% 0%, color-mix(in srgb, var(--c-primary) 42%, transparent), transparent 62%),
+          radial-gradient(100% 45% at 0% 100%, rgba(242,181,68,.11), transparent 65%),
+          linear-gradient(180deg, var(--c-ink), var(--c-ink-2));
+        border-left: 0; box-shadow: inset -1px 0 0 rgba(255,255,255,.04), 8px 0 40px -18px rgba(5,10,40,.55); }
+#side::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; pointer-events: none;
+               background: linear-gradient(180deg, transparent 2%, var(--gold-soft) 30%, rgba(255,255,255,.08) 60%, transparent 98%); }
+.side-title { border-bottom: 0; background: linear-gradient(270deg, var(--gold-soft), rgba(255,255,255,.1) 55%, transparent) bottom / 100% 1px no-repeat;
+              font-size: 15px; font-weight: 800; letter-spacing: -.2px; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+#side nav { gap: 3px; margin-top: 6px; }
+#side nav .wp-top { color: rgba(255,255,255,.8); padding: 10px 14px; border-radius: 11px; letter-spacing: -.1px; }
+#side nav .wp-group:hover > .wp-top { background: rgba(255,255,255,.07); color: #fff; }
+#side nav .wp-group.current > .wp-top { color: #fff; background: linear-gradient(270deg, rgba(242,181,68,.2), rgba(255,255,255,.05) 75%); box-shadow: inset 0 0 0 1px rgba(242,181,68,.16); }
+#side nav .wp-group.current > .wp-top::before { background: var(--gold); box-shadow: 0 0 14px rgba(242,181,68,.75); top: 20%; bottom: 20%; width: 3px; }
+#side nav .wp-sub a { color: rgba(255,255,255,.7); }
+#side nav .wp-sub a:hover { color: #fff; }
+#side nav .wp-sub a.cur { color: var(--gold); }
+#side nav .wp-group.current > .wp-sub { border-right-color: rgba(242,181,68,.3); }
+.side-info { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 10px 12px; color: rgba(255,255,255,.85); }
+#side-toggle { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+
+/* ----- زمینه‌ی صفحه: نور ملایم آبی بالا (حس عمق) ----- */
+body { background-image: radial-gradient(1000px 460px at 85% -160px, color-mix(in srgb, var(--c-primary) 13%, transparent), transparent 70%),
+                          radial-gradient(700px 360px at 0% 105%, rgba(242,181,68,.05), transparent 70%); background-attachment: fixed; }
+:root[data-theme=dark] body { background-image: radial-gradient(1000px 480px at 85% -160px, color-mix(in srgb, var(--c-primary) 28%, transparent), transparent 70%),
+                          radial-gradient(700px 380px at 0% 105%, rgba(242,181,68,.07), transparent 70%); }
+
+/* ----- عنوان صفحه و تیتر بخش‌ها: خط طلایی محو ----- */
+.head { border-bottom: 0; padding-bottom: 16px; background: linear-gradient(270deg, var(--gold-soft), var(--c-line) 30%, transparent 85%) bottom / 100% 1px no-repeat; }
+.head h2 { font-size: 26px; letter-spacing: -.3px; }
+.dsec h3::before { background: linear-gradient(180deg, var(--gold), var(--c-primary)); width: 4px; }
+.tiles::before { background: linear-gradient(270deg, var(--gold), var(--c-primary) 40%, transparent); height: 3px; }
+.tile b { font-size: 36px; letter-spacing: -.5px; }
+
+/* ----- کارت‌ها: سایه‌ی عمیق‌تر + لبه‌ی روشن بالا ----- */
+.card, .box, .mcard, .tiles, .wrap, .searchbar { box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 1px 2px rgba(16,28,80,.06), 0 18px 40px -24px rgba(16,28,80,.35); }
+:root[data-theme=dark] .card, :root[data-theme=dark] .box, :root[data-theme=dark] .mcard, :root[data-theme=dark] .tiles, :root[data-theme=dark] .wrap, :root[data-theme=dark] .searchbar
+  { background-image: linear-gradient(180deg, rgba(255,255,255,.035), transparent 40%); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 20px 44px -26px rgba(0,0,0,.8); }
+.mcard:hover { border-color: var(--gold-soft); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 22px 44px -22px rgba(16,28,80,.45); }
+.mcard .mhead { background: linear-gradient(270deg, color-mix(in srgb, var(--gold) 7%, var(--surface-2)), var(--surface-2) 60%); }
+
+/* ----- دکمه‌ی اصلی: عمق و درخشش ملایم ----- */
+.btn, .dlbtn { background: linear-gradient(180deg, color-mix(in srgb, var(--c-primary) 84%, #fff), var(--c-primary) 60%, color-mix(in srgb, var(--c-primary) 88%, #000));
+  box-shadow: 0 1px 0 rgba(255,255,255,.28) inset, 0 8px 18px -8px color-mix(in srgb, var(--c-primary) 80%, transparent); }
+.btn:hover, .dlbtn:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--c-primary) 78%, #fff), color-mix(in srgb, var(--c-primary) 92%, #000));
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 12px 24px -8px color-mix(in srgb, var(--c-primary) 90%, transparent); }
+.chip.on, .pager .cur { background: linear-gradient(180deg, color-mix(in srgb, var(--c-primary) 84%, #fff), var(--c-primary)); }
+.tabs a.active::after { background: linear-gradient(270deg, var(--gold), var(--c-primary)); }
+.badge.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ok) 25%, transparent); }
+
+/* ----- ورودی‌ها: فوکوس درخشان ----- */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-primary) 26%, transparent); }
+
+/* ----- تم تیره: کنتراست بالا برای همه‌ی متن‌ها (حتی رنگ‌های inline در PHP) ----- */
+:root[data-theme=dark] { --c-heading: #fff; }
+:root[data-theme=dark] h1, :root[data-theme=dark] h2, :root[data-theme=dark] h3, :root[data-theme=dark] h4, :root[data-theme=dark] .tile span { color: #fff; }
+:root[data-theme=dark] .muted, :root[data-theme=dark] .hint, :root[data-theme=dark] small, :root[data-theme=dark] .sysline, :root[data-theme=dark] .metrics .m span { color: var(--c-muted); }
+:root[data-theme=dark] .mcard .recent li, :root[data-theme=dark] .mcard .recent a { color: var(--c-text); }
+:root[data-theme=dark] .metrics .m b, :root[data-theme=dark] .tile b { color: #cdd8ff; }
+:root[data-theme=dark] a { color: var(--c-strong); }
+:root[data-theme=dark] .btn, :root[data-theme=dark] .dlbtn, :root[data-theme=dark] .chip.on, :root[data-theme=dark] .pager .cur { color: #fff; }
+:root[data-theme=dark] [style*="color:#6b7280"],:root[data-theme=dark] [style*="color: #6b7280"],:root[data-theme=dark] [style*="color:#555"],:root[data-theme=dark] [style*="color:#666"],:root[data-theme=dark] [style*="color:#374151"],:root[data-theme=dark] [style*="color:#888"],:root[data-theme=dark] [style*="color:#999"]{ color: var(--c-muted) !important; }
+:root[data-theme=dark] [style*="color:#111827"],:root[data-theme=dark] [style*="color:#222"],:root[data-theme=dark] [style*="color:#000"]{ color: var(--c-text) !important; }
+:root[data-theme=dark]  ::placeholder{ color: color-mix(in srgb, var(--c-muted) 80%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) h1, :root:not([data-theme=light]) h2, :root:not([data-theme=light]) h3, :root:not([data-theme=light]) h4 { color: #fff; }
+  :root:not([data-theme=light]) .muted, :root:not([data-theme=light]) .hint, :root:not([data-theme=light]) small, :root:not([data-theme=light]) .sysline, :root:not([data-theme=light]) .metrics .m span { color: var(--c-muted); }
+  :root:not([data-theme=light]) a { color: var(--c-strong); }
+  :root:not([data-theme=light]) .metrics .m b, :root:not([data-theme=light]) .tile b { color: #cdd8ff; }
+  :root:not([data-theme=light]) body { background-image: radial-gradient(1000px 480px at 85% -160px, color-mix(in srgb, var(--c-primary) 28%, transparent), transparent 70%), radial-gradient(700px 380px at 0% 105%, rgba(242,181,68,.07), transparent 70%); }
+  :root:not([data-theme=light]) .btn, :root:not([data-theme=light]) .dlbtn { color: #fff; }
+  :root:not([data-theme=light]) [style*="color:#6b7280"],:root:not([data-theme=light]) [style*="color: #6b7280"],:root:not([data-theme=light]) [style*="color:#555"],:root:not([data-theme=light]) [style*="color:#666"],:root:not([data-theme=light]) [style*="color:#374151"],:root:not([data-theme=light]) [style*="color:#888"],:root:not([data-theme=light]) [style*="color:#999"]{ color: var(--c-muted) !important; }
+  :root:not([data-theme=light]) [style*="color:#111827"],:root:not([data-theme=light]) [style*="color:#222"],:root:not([data-theme=light]) [style*="color:#000"]{ color: var(--c-text) !important; }
+  :root:not([data-theme=light])  ::placeholder{ color: color-mix(in srgb, var(--c-muted) 80%, transparent); }
+}
+@media (max-width: 899px) { #side::after { left: auto; right: 0; } }

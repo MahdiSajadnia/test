@@ -1,0 +1,281 @@
+/* استایل مشترک همه صفحه‌های داخلی */
+* { box-sizing: border-box; }
+/* رنگ‌ها و فونت‌ها: مقدار پیش‌فرض اینجاست؛ تنظیمات > استایل آن‌ها را (با یک تگ <style> بعد از این فایل) عوض می‌کند */
+:root { --c-primary: #3E55B7; --c-primary-dark: #2f4294; --c-primary-darker: #2a3a85; --c-bg: #eef0f7; --c-text: #222222;
+        --c-accent: #f2b544;                                                    /* کهربایی: فقط برای نشانه‌ی «اینجا هستید» و نکته‌های کوچک */
+        --c-ink: color-mix(in srgb, var(--c-primary-dark) 55%, #050a22);        /* سرمه‌ای تیره‌ی نوار کناری؛ از رنگ تنظیمات ساخته می‌شود */
+        --c-ink-2: color-mix(in srgb, var(--c-primary-dark) 38%, #03071a);
+        --c-sky: color-mix(in srgb, var(--c-primary) 60%, #35c2ff);             /* انتهای روشن گرادینت */
+        --g-brand: linear-gradient(135deg, var(--c-primary-dark) 0%, var(--c-primary) 48%, var(--c-sky) 130%);
+        --g-text: linear-gradient(120deg, var(--c-primary-dark), var(--c-primary) 55%, var(--c-sky));
+        --c-tint: color-mix(in srgb, var(--c-primary) 9%, #fff);
+        --c-line: #dde2f0; --c-line-soft: #e9ecf6; --c-muted: #5c647d;
+        --ease: cubic-bezier(.2,.75,.25,1);
+        --f-body: 'Vazirmatn', 'Estedad', 'Segoe UI', Tahoma, sans-serif; --f-head: var(--f-body);
+        /* نقش هشت‌پر (کاشی‌کاری سنتی) — فقط روی نوار کناری و صفحه‌ی ورود */
+        --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23ffffff' stroke-opacity='.055' stroke-width='1'%3E%3Crect x='14' y='14' width='44' height='44'/%3E%3Crect x='14' y='14' width='44' height='44' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/svg%3E"); }
+body { font-family: var(--f-body); margin: 0; background: var(--c-bg); color: var(--c-text); }
+:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
+h1, h2, h3, .side-title, .card h3 { font-family: var(--f-head); }
+a { color: var(--c-primary); }
+
+/* نوار کناری سمت راست (جایگزین هدر) */
+.layout { display: flex; align-items: flex-start; }
+#side { width: 232px; flex: none; position: sticky; top: 0; z-index: 1000; height: 100vh; overflow-y: auto; color: #fff; padding: 12px 10px; display: flex; flex-direction: column; gap: 10px;
+        background: var(--tile) 100% 0 / 72px 72px, linear-gradient(185deg, var(--c-ink), var(--c-ink-2)); }
+#side a { color: #fff; }
+/* عنوان موسسه هم‌ردیف دکمه ☰ (دکمه fixed است: top/right برابر padding نوار) */
+.side-title { font-size: 14px; font-weight: 700; line-height: 1.6; min-height: 50px; display: flex; align-items: center; gap: 8px; padding: 0 46px 12px 0; border-bottom: 1px solid rgba(255,255,255,.12); box-sizing: border-box; }
+
+#side nav { display: flex; flex-direction: column; gap: 2px; }
+.side-info { margin-top: auto; font-size: 12px; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 10px; color: rgba(255,255,255,.78); }
+.si-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.si-ver { font-size: 11px; opacity: .6; }
+.side-closed #side { display: none; }
+/* دکمه باز/بسته: همیشه بالا-راست صفحه */
+#side-toggle { position: fixed; top: 12px; right: 10px; height: 36px; width: 36px; padding: 0; line-height: 1; z-index: 1100; background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; cursor: pointer; font-size: 17px; backdrop-filter: blur(4px); transition: background .15s; }
+#side-toggle:hover { background: rgba(255,255,255,.2); }
+.side-closed #side-toggle { background: var(--c-ink); border-color: transparent; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+
+.main { flex: 1; min-width: 0; padding: 28px 32px; max-width: 1400px; margin: 0 auto; }
+/* لایه‌بندی: کل محتوای صفحه (فیلدها، نتایج جستجو، کارت‌ها) یک «لایه‌ی بسته» با z-index پایین است؛
+   نوار کناری و زیرمنوی بازشونده‌اش (z-index 1000) همیشه روی همه‌ی فیلدها می‌افتند، هر z-index که داخل صفحه استفاده شود.
+   (پاپ‌آپ‌های <dialog> در «لایه‌ی بالا»ی مرورگر باز می‌شوند و تحت تاثیر این قاعده نیستند.) */
+.main { position: relative; z-index: 1; }
+/* همه بخش‌ها (فرم‌ها، تنظیمات، کارت‌ها، جدول‌ها) هم‌عرض و به‌اندازه کل صفحه‌اند */
+.main .box, .main .box.wide { max-width: none; }
+/* فقط وقتی نوار بسته است، جا برای دکمه ☰ که روی صفحه می‌افتد */
+.side-closed .main { padding-top: 56px; }
+.head { display: flex; justify-content: space-between; align-items: center; }
+
+/* کارت و ردیف‌ها */
+.card { background: #fff; padding: 18px; border-radius: 8px; margin-bottom: 16px; }
+.card h3 { margin-top: 0; color: var(--c-primary); }
+.item { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #eee; }
+.muted { color: var(--c-muted); font-size: 13px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.row > * { flex: 1; min-width: 120px; }
+
+/* فرم‌ها */
+input, select, textarea, button { padding: 9px; font-family: inherit; }
+.stack label { display: block; margin-top: 12px; font-size: 14px; }
+.stack input, .stack select, .stack textarea { width: 100%; }
+.stack .btn, .stack .light { width: 100%; margin-top: 14px; }
+.box { max-width: 520px; margin: 0 auto 16px; background: #fff; padding: 25px; border-radius: 8px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.grid .full { grid-column: 1 / -1; }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.hint { color: var(--c-muted); font-size: 12px; }
+
+/* دکمه‌ها */
+.btn { background: var(--c-primary); color: #fff; border: 0; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+a.btn { padding: 9px 16px; }
+.light { background: var(--c-line); color: #222; border: 0; border-radius: 5px; cursor: pointer; }
+.del { background: none; border: 0; color: #b91c1c; cursor: pointer; padding: 0 6px; }
+
+/* پیام‌ها */
+.error { background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 5px; }
+.ok { background: var(--c-tint); color: var(--c-primary-dark); padding: 10px; border-radius: 5px; }
+
+/* جدول */
+.wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px; border-bottom: 1px solid var(--c-line); text-align: center; font-size: 14px; }
+th { background: #f3f4f6; }
+
+/* جستجو در داشبورد */
+.searchbar { display: flex; gap: 6px; margin: 12px 0; }
+.searchbar input { flex: 1; border: 1px solid #ccc; border-radius: 5px; }
+
+/* صفحه‌بندی */
+.pager { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+.pager a, .pager span { padding: 6px 12px; background: #fff; border-radius: 5px; text-decoration: none; color: var(--c-primary); }
+.pager .cur { background: var(--c-primary); color: #fff; }
+
+/* جستجوی زنده شخص مرتبط */
+.finder { position: relative; flex: 1 1 100%; }
+.finder input { width: 100%; }
+/* لایه‌ها: نتایج جستجو (30، داخل لایه‌ی .main) < نوار کناری (1000) < زیرمنوی بازشونده (1001) < دکمه ☰ (1100).
+   جستجوگر هم لایه‌ی خودش را دارد تا لیست نتایج روی کادرهای زیرش بیاید ولی هرگز از منو بالاتر نرود. */
+.finder { z-index: 5; }
+#results { position: absolute; right: 0; left: 0; background: #fff; border: 1px solid #c9d0e6; border-radius: 5px; z-index: 30; max-height: 320px; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+#results:empty { display: none; }
+#results div { padding: 8px 10px; cursor: pointer; }
+#results div:hover { background: var(--c-tint); }
+
+/* تب‌های تنظیمات */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tabs a { padding: 9px 18px; background: #fff; border-radius: 6px; text-decoration: none; }
+.tabs a.active { background: var(--c-primary); color: #fff; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: var(--c-line); }
+.badge.on { background: var(--c-tint); color: var(--c-primary-dark); }
+.badge.off { background: #fee2e2; color: #b91c1c; }
+
+/* ستاره فیلد اجباری و جدول مدیریت فیلدها در تنظیمات */
+.req { color: #b91c1c; }
+.box.wide { max-width: 800px; }
+.ftable input[type=checkbox] { width: auto; }
+.ftable select, .ftable input[type=text] { width: 100%; }
+.ftable input:disabled { background: #f3f4f6; }
+
+/* فیلتر ماژول‌ها در داشبورد: دکمه‌ها کنار هم، از سمت راست */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0 12px; }
+.chip { padding: 6px 14px; background: #fff; border-radius: 16px; text-decoration: none; border: 1px solid #c9d0e6; font-size: 14px; }
+.chip.on { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
+.mods a { display: inline-block; margin-left: 10px; white-space: nowrap; }
+
+/* بخش‌های تاشوی صفحه پرونده */
+.fold > summary { cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h3 { display: inline; margin: 0; }
+.fold > summary::before { content: '◂ '; color: var(--c-primary); }
+.fold[open] > summary::before { content: '▾ '; }
+.fold[open] > summary { margin-bottom: 12px; }
+
+/* ---- منوی کناری شبیه وردپرس ----
+   گروه فعلی باز است (زیرمنوها زیرش)؛ روی گروه‌های دیگر با ماوس رفتن، زیرمنو کنار منو باز می‌شود (مکان با جاوااسکریپت در header.php).
+   بدون فلش؛ فونت کوچک. */
+#side { font-size: 13.5px; }
+#side nav { gap: 1px; }
+#side nav .wp-top { position: relative; display: block; padding: 9px 14px; font-size: 13.5px; color: rgba(255,255,255,.86); text-decoration: none; border-radius: 10px; transition: background .15s, color .15s; }
+#side nav .wp-group:hover > .wp-top { background: rgba(255,255,255,.08); color: #fff; }
+#side nav .wp-group.current > .wp-top { background: rgba(255,255,255,.12); color: #fff; font-weight: 700; }
+#side nav .wp-group.current > .wp-top::before { content: ''; position: absolute; right: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: var(--c-accent); }
+#side nav .wp-sub { display: none; }
+#side nav .wp-group.current > .wp-sub { display: block; padding: 3px 0 6px; margin: 0 14px 0 0; border-right: 1px solid rgba(255,255,255,.14); }
+#side nav .wp-sub a { display: block; padding: 5px 14px 5px 10px; font-size: 12.5px; color: rgba(255,255,255,.66); text-decoration: none; border-radius: 8px; transition: color .15s; }
+#side nav .wp-sub a:hover { color: #fff; }
+#side nav .wp-sub a.cur { color: var(--c-accent); font-weight: 700; }
+#side nav .wp-sub .wp-sub-title { display: none; }
+/* زیرمنوی بازشونده کنار منو (فقط برای گروه‌های غیرفعال) */
+#side nav .wp-group:not(.current):hover > .wp-sub { display: block; position: fixed; min-width: 180px; background: var(--c-ink); border: 1px solid rgba(255,255,255,.1); border-radius: 12px 0 0 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); z-index: 1001; padding: 6px; }
+#side nav .wp-group:not(.current):hover > .wp-sub .wp-sub-title { display: block; padding: 6px 10px 8px; font-size: 12px; font-weight: 700; color: var(--c-accent); }
+
+/* ---- فیلتر پویا (لیست خودکار ماژول) ---- */
+.cond { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.cond select, .cond input { flex: 1 1 150px; min-width: 0; }
+.cond select.cond-j { flex: 0 0 70px; }
+.cond .cond-v { flex: 2 1 180px; display: flex; }
+.cond .cond-v > * { width: 100%; }
+.cond .light { flex: none; padding: 7px 10px; }
+.cond-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+
+/* ---- فایل‌های پیوست شخص ---- */
+.file-item { gap: 10px; flex-wrap: wrap; align-items: center; }
+.file-main { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.file-thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid var(--c-line); display: block; }
+.file-ico { font-size: 34px; width: 52px; text-align: center; }
+.file-act { display: flex; gap: 12px; align-items: center; }
+.file-act form { margin: 0; }
+.pbar { height: 14px; background: var(--c-line); border-radius: 7px; overflow: hidden; margin-top: 10px; }
+.pbar > div { height: 100%; width: 0; background: var(--c-primary); transition: width .15s; }
+#file_form input[type=file] { width: 100%; }
+
+.file-rename { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.file-rename input[type=text] { min-width: 180px; }
+.file-rename[hidden], .file-title[hidden] { display: none; }
+
+/* ---- صف آپلود فایل در فرم پرونده ---- */
+.fq-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.fq-row input[type=text] { flex: 2 1 180px; min-width: 0; }
+.fq-row input[type=file] { flex: 2 1 200px; min-width: 0; width: auto; }
+.fq-row .light { flex: none; padding: 7px 10px; }
+.stack .fq-row .light { width: auto; margin-top: 0; }
+
+/* ---------- داشبورد ---------- */
+.dsec { margin: 22px 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--c-line); padding-bottom: 6px; }
+.dsec h3 { margin: 0; font-size: 16px; color: var(--c-text); }
+.dsec small { color: var(--c-muted); font-size: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.tile { background: #fff; border-radius: 8px; padding: 12px; text-align: center; text-decoration: none; color: inherit; display: block; border-top: 3px solid var(--c-primary); }
+a.tile:hover { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.tile b { display: block; font-size: 24px; color: var(--c-primary); line-height: 1.4; }
+.tile span { font-size: 13px; color: var(--c-muted); }
+.sysline { margin: 8px 0 0; font-size: 12px; color: var(--c-muted); }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; align-items: stretch; }
+.mcard { background: #fff; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; border-top: 3px solid var(--c-primary); }
+.mcard .mhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mcard .mhead h4 { margin: 0; font-size: 15px; }
+.mcard .mhead a { font-size: 12px; }
+.metrics { display: flex; gap: 8px; flex-wrap: wrap; }
+.metrics .m { flex: 1 1 80px; background: #f3f4f6; border-radius: 6px; padding: 8px 6px; text-align: center; }
+.metrics .m b { display: block; font-size: 18px; color: #111827; line-height: 1.4; }
+.metrics .m span { font-size: 12px; color: var(--c-muted); }
+.mcard .recent { font-size: 13px; }
+.mcard .recent h5 { margin: 0 0 4px; font-size: 12px; font-weight: normal; color: var(--c-muted); }
+.mcard .recent ul { margin: 0; padding: 0; list-style: none; }
+.mcard .recent li { padding: 3px 0; border-bottom: 1px dashed var(--c-line); }
+.mcard .recent li:last-child { border-bottom: 0; }
+.mcard .mfoot { margin-top: auto; font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
+.logbox { max-height: 380px; overflow: auto; background: #fff; border-radius: 8px; padding: 4px 10px; }
+.logbox table { font-size: 13px; }
+
+/* ---------- هشدار تکراری بودن کد ملی / شماره در فرم پرونده ---------- */
+.dup-err  { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 6px 10px; font-size: 13px; margin: 4px 0 8px; }
+.dup-warn { color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 10px; font-size: 13px; margin: 4px 0 8px; }
+.dup-err[hidden], .dup-warn[hidden] { display: none; }
+
+/* ---- نوار جستجو: لیست‌های کشویی (فیلتر دسته‌بندی/وضعیت) کنار کادر جستجو ---- */
+.searchbar select { border: 1px solid #ccc; border-radius: 5px; max-width: 200px; }
+@media (max-width: 700px) { .searchbar { flex-wrap: wrap; } .searchbar input { min-width: 100%; } }
+
+
+/* ---------- موبایل و تبلت (زیر ۹۰۰px): منوی کناری «روی محتوا» باز می‌شود، نه کنار آن ----------
+   قبلا نوار کناری جزو چینش flex بود و با باز شدن، عرض محتوا را کم می‌کرد. حالا fixed است و پشتش پس‌زمینه‌ی تیره می‌افتد؛
+   زیرمنوها هم چون در موبایل hover نداریم، همیشه زیر عنوان گروه باز هستند. */
+#side-backdrop { display: none; }
+@media (max-width: 899px) {
+    /* کشوی کناری مثل وردپرس: از راست روی محتوا می‌لغزد (transform)، محتوا هیچ‌وقت کوچک نمی‌شود */
+    #side { position: fixed; top: 0; right: 0; bottom: 0; height: auto; width: min(280px, 86vw); box-shadow: -6px 0 24px rgba(0,0,0,.35);
+            transition: transform .25s ease, visibility .25s; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .side-closed #side { display: flex; transform: translateX(105%); visibility: hidden; box-shadow: none; }
+    #side-backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 999; transition: opacity .25s, visibility .25s; }
+    .side-closed #side-backdrop { opacity: 0; visibility: hidden; }
+    html:not(.side-closed) body { overflow: hidden; }          /* وقتی کشو بازه، پشتش اسکرول نشود */
+    #side nav .wp-top { padding: 12px 10px; font-size: 14px; }
+    .layout { display: block; }
+    /* محتوا همیشه تمام‌عرض؛ بالای آن جا برای دکمه‌ی ☰ */
+    .main { padding: 56px 12px 16px; }
+    .box { padding: 16px; }
+    /* زیرمنو مثل وردپرس: فقط گروه فعلی یا گروهی که روی عنوانش زده شده باز است (آکاردئونی) */
+    #side nav .wp-group > .wp-sub,
+    #side nav .wp-group:not(.current):hover > .wp-sub { display: none; position: static; min-width: 0; background: rgba(0,0,0,.2); box-shadow: none; border-radius: 0; padding: 4px 0; }
+    /* موبایل: فقط گروهی که کلاس open دارد باز است (گروه فعلی هم با جاوااسکریپت open می‌گیرد)؛ پس هیچ‌وقت دو زیرمنو همزمان باز نیستند */
+    #side nav .wp-group.current > .wp-sub { display: none; }
+    #side nav .wp-group.open > .wp-sub { display: block !important; }
+    #side nav .wp-group:not(.current):hover > .wp-sub .wp-sub-title { display: none; }
+    #side nav .wp-sub a { padding-top: 9px; padding-bottom: 9px; font-size: 13px; }
+    #side nav .wp-group.has-sub > .wp-top::after { content: '▾'; float: left; opacity: .7; }
+}
+
+/* ---------- ردیف انتخاب شخص: کادر جستجو + دکمه‌های «+ شخص جدید» و «ویرایش» ----------
+   دسکتاپ: دکمه‌ها کنار کادر. موبایل: کادر تمام‌عرض و دکمه‌ها یک خط پایین‌تر (تا کادر ورودی کوچک نشود). */
+.pickrow { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.pickrow .finder { flex: 1 1 320px; min-width: 0; }
+@media (max-width: 700px) { .pickrow .finder { flex: 1 1 100%; } }
+/* نتایج جستجوی شخص: نام پررنگ ، زیرش ریز (فرزند ... / کد ملی / شماره) */
+#results div small { display: block; color: var(--c-muted); font-size: 12px; margin-top: 1px; }
+
+/* ---------- فرم «جدید» درون کارت پرونده (مکاتبات و امانی): دکمه‌ی بازکننده، باز می‌شود و فرم زیرش می‌آید ---------- */
+.subnew > summary { cursor: pointer; list-style: none; display: inline-block; }
+.subnew > summary::-webkit-details-marker { display: none; }
+.subnew[open] > summary { margin-bottom: 4px; }
+
+/* دکمه‌ای که شبیه لینک است (مثل «خروج» که حالا فرم POST است) */
+.linkbtn { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
+/* نتایج جستجوی شخص: «نام - فرزند ... — کد ملی ...» در یک خط، با جداکننده */
+#results div small { display: inline; margin: 0 4px 0 0; }
+button[hidden], .btn[hidden] { display: none !important; }
+
+/* گروه چک‌باکس‌ها (دسته‌بندی چندتایی اشخاص) */
+.chkgrp { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 8px; }
+.chkgrp label { display: inline-flex; align-items: center; gap: 5px; font-weight: normal; margin: 0; cursor: pointer; }
+.chkgrp input[type=checkbox] { width: auto; margin: 0; }
+
+/* دکمه‌های فقط‌نماد (هم‌قد با بقیه‌ی دکمه‌ها؛ توضیح با title) */
+.ibtn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 36px; min-width: 38px; padding: 0 12px; border: 0; border-radius: 5px; cursor: pointer; text-decoration: none; font-size: 17px; line-height: 1; vertical-align: middle; }
+a.btn.ibtn { padding: 0 12px; }
+.ibtn.gray { background: var(--c-muted); color: #fff; }
+.ibtn.plus { font-size: 22px; font-weight: bold; }
+.dlbtn { display: inline-block; padding: 3px 9px; margin: 0 1px; border-radius: 5px; background: var(--c-primary); color: #fff; text-decoration: none; font-size: 12px; white-space: nowrap; }

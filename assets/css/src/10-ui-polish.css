@@ -1,0 +1,1748 @@
+/* =====================================================================
+   لایه ۱۰ — بهینه‌سازی رابط کاربری، دکمه‌های عملیات، پروفایل تب‌بندی و جستجو
+   ===================================================================== */
+
+/* ---------- دکمه و هدر چت‌بات (آیکن‌های هم‌سبک و خطی) ---------- */
+.cb-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: linear-gradient(145deg, var(--c-primary), var(--c-primary-dark));
+  outline: 2px solid color-mix(in srgb, var(--c-accent) 75%, transparent);
+  outline-offset: -2px;
+  color: #fff;
+  box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--c-primary) 75%, #000);
+}
+.cb-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -8px color-mix(in srgb, var(--c-primary) 85%, #000);
+}
+.cb-fab svg, .cb-send svg, .cb-mic svg { display: block; flex: none; }
+.cb-title b { display: inline-flex; align-items: center; gap: 6px; }
+.cb-form { align-items: stretch; }
+.cb-input { min-height: 70px; line-height: 1.65; }
+.cb-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+  justify-content: space-between;
+}
+.cb-send {
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 34px;
+  border-radius: 10px;
+  padding: 0;
+}
+.cb-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 32px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--c-line);
+  background: var(--surface-2, #f5f7fc);
+  color: var(--c-muted);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background .15s, border-color .15s, color .15s, transform .08s;
+}
+.cb-mic:hover:not(:disabled) {
+  background: var(--c-tint);
+  border-color: var(--c-primary);
+  color: var(--c-primary-dark);
+}
+.cb-mic:disabled { opacity: .45; cursor: default; }
+.cb-mic.cb-rec {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+  transform: scale(1.08);
+  animation: cbMicPulse 1.1s ease-in-out infinite;
+}
+.cb-mic.cb-dragcancel {
+  background: #475569;
+  border-color: #475569;
+  color: #fff;
+}
+.cb-mic.cb-busy {
+  background: var(--c-tint);
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+@keyframes cbMicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, .45); }
+  50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+}
+.cb-recbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #fef2f2;
+  border-top: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cb-recbar.cb-recbar-hint {
+  background: var(--c-tint);
+  border-top-color: var(--c-line);
+  color: var(--c-primary-dark);
+}
+.cb-recbar[hidden] { display: none !important; }
+.cb-recdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #dc2626;
+  flex: none;
+  animation: cbMicPulse 1s ease-in-out infinite;
+}
+.cb-rectxt {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cb-reccancel {
+  border: 1px solid #fca5a5;
+  background: #fff;
+  color: #b91c1c;
+  border-radius: 7px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  flex: none;
+}
+/* حباب پیام صوتی (شبیه ویس تلگرام داخل چت‌بات) */
+.cb-voice {
+  min-width: 210px;
+  max-width: 88%;
+  padding: 9px 11px !important;
+}
+.cb-vrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cb-vplay {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .24);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  padding: 0;
+}
+.cb-vplay:hover { background: rgba(255, 255, 255, .36); }
+.cb-vwave {
+  flex: 1;
+  min-width: 85px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  direction: ltr;
+}
+.cb-vbar {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .42);
+  transition: background .15s;
+}
+.cb-vbar.on { background: #fff; }
+.cb-vdur {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .92;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.cb-vcap {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: .95;
+}
+:root[data-theme=dark] .cb-mic {
+  background: var(--surface-2, #1b2434);
+  border-color: var(--c-line);
+  color: var(--c-muted);
+}
+:root[data-theme=dark] .cb-recbar {
+  background: #3b191b;
+  border-color: #6b2b2e;
+  color: #fca5a5;
+}
+:root[data-theme=dark] .cb-reccancel {
+  background: #2b1315;
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+
+/* کارت فیلتر واحد چت‌بات (تعداد موارد + دکمه مشاهده) */
+.cb-flt {
+  align-self: flex-start;
+  width: 94%;
+  box-sizing: border-box;
+  margin: 2px 0 8px;
+  padding: 14px 15px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, .08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rise .22s var(--ease) backwards;
+}
+.cb-flt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cb-flt-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-muted);
+  line-height: 1.5;
+  min-width: 0;
+}
+.cb-flt-title svg { color: var(--c-primary); flex: none; }
+.cb-flt-cnt {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+.cb-flt-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--c-primary-dark);
+  line-height: 1.2;
+}
+.cb-flt-sum {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--c-muted);
+}
+.cb-flt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cb-flt-tag {
+  padding: 2px 9px;
+  border-radius: 7px;
+  background: var(--surface-2, #f5f7fc);
+  border: 1px solid var(--c-line);
+  color: var(--c-text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.cb-flt-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--c-primary);
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background .15s, transform .08s;
+}
+.cb-flt-go:hover {
+  background: var(--c-primary-dark);
+  transform: translateY(-1px);
+}
+.cb-flt-go svg { flex: none; }
+.cb-link {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+.cb-link-sm {
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+:root[data-theme=dark] .cb-flt {
+  background: var(--surface);
+  border-color: var(--c-line);
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, .45);
+}
+:root[data-theme=dark] .cb-flt-num {
+  color: #9bb1ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .cb-flt {
+    background: var(--surface);
+    border-color: var(--c-line);
+  }
+  :root:not([data-theme=light]) .cb-flt-num {
+    color: #9bb1ff;
+  }
+}
+
+/* ---------- خطا و راهنمای حداقل ۳ کاراکتر در جستجو ---------- */
+.search-err {
+  margin: -6px 0 14px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: var(--c-err-bg, #fdecea);
+  color: var(--c-err, #b3261e);
+  border-right: 3px solid var(--c-err, #b3261e);
+  font-size: 13px;
+  font-weight: 600;
+}
+.search-err[hidden] { display: none !important; }
+#results .sr-hint {
+  cursor: default;
+  color: var(--c-muted);
+  font-size: 12.5px;
+  padding: 10px 12px;
+}
+#results .sr-hint:hover { background: transparent; }
+
+/* ---------- دکمه‌های یکپارچه ستون «عملیات» در جداول و کارت‌ها ---------- */
+.act-btns {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.item .act-btns { justify-content: flex-end; }
+.act-btns form { margin: 0; display: inline-flex; }
+
+.act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--c-line);
+  background: var(--surface-2);
+  color: var(--c-text);
+  transition: background .14s, border-color .14s, color .14s, transform .06s;
+}
+.act-btn:active { transform: translateY(1px); }
+
+.act-btn.act-edit {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3446a0;
+}
+.act-btn.act-edit:hover {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+}
+
+.act-btn.act-del,
+.act-btn.act-del.del {
+  background: #fff5f5;
+  border-color: #fecaca;
+  color: #b91c1c;
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+.act-btn.act-del:hover,
+.act-btn.act-del.del:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #991b1b;
+}
+
+.act-btn.act-view {
+  background: #ecfeff;
+  border-color: #a5f3fc;
+  color: #0e7490;
+}
+.act-btn.act-view:hover {
+  background: #cffafe;
+  border-color: #67e8f9;
+}
+
+.act-btn.act-dl {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+.act-btn.act-dl:hover {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+.act-btn.act-ok {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+.act-btn.act-ok:hover {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.act-btn.act-warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+.act-btn.act-warn:hover {
+  background: #fef3c7;
+  border-color: #fcd34d;
+}
+
+/* فرم کوچک ثبت بازگشت امانت تجهیزات در جدول */
+.eql-ret-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  flex-wrap: nowrap;
+}
+.eql-ret-form input {
+  width: 108px;
+  min-height: 30px !important;
+  height: 30px;
+  padding: 3px 8px !important;
+  font-size: 12px;
+  border-radius: 8px !important;
+}
+
+/* رنگ‌های دکمه عملیات در تم تیره */
+:root[data-theme=dark] .act-btn.act-edit { background: #1e284d; border-color: #364785; color: #b7c6ff; }
+:root[data-theme=dark] .act-btn.act-edit:hover { background: #273464; }
+:root[data-theme=dark] .act-btn.act-del,
+:root[data-theme=dark] .act-btn.act-del.del { background: #3b191b; border-color: #6b2b2e; color: #fca5a5; }
+:root[data-theme=dark] .act-btn.act-del:hover,
+:root[data-theme=dark] .act-btn.act-del.del:hover { background: #4c2023; }
+:root[data-theme=dark] .act-btn.act-view { background: #13323a; border-color: #215763; color: #7dd3fc; }
+:root[data-theme=dark] .act-btn.act-view:hover { background: #18404a; }
+:root[data-theme=dark] .act-btn.act-dl { background: #113429; border-color: #1f5c49; color: #6ee7b7; }
+:root[data-theme=dark] .act-btn.act-dl:hover { background: #164436; }
+:root[data-theme=dark] .act-btn.act-ok { background: #13351f; border-color: #235c37; color: #86efac; }
+:root[data-theme=dark] .act-btn.act-ok:hover { background: #1a472a; }
+:root[data-theme=dark] .act-btn.act-warn { background: #362a10; border-color: #624d1e; color: #fcd34d; }
+:root[data-theme=dark] .act-btn.act-warn:hover { background: #473715; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .act-btn.act-edit { background: #1e284d; border-color: #364785; color: #b7c6ff; }
+  :root:not([data-theme=light]) .act-btn.act-edit:hover { background: #273464; }
+  :root:not([data-theme=light]) .act-btn.act-del,
+  :root:not([data-theme=light]) .act-btn.act-del.del { background: #3b191b; border-color: #6b2b2e; color: #fca5a5; }
+  :root:not([data-theme=light]) .act-btn.act-del:hover,
+  :root:not([data-theme=light]) .act-btn.act-del.del:hover { background: #4c2023; }
+  :root:not([data-theme=light]) .act-btn.act-view { background: #13323a; border-color: #215763; color: #7dd3fc; }
+  :root:not([data-theme=light]) .act-btn.act-dl { background: #113429; border-color: #1f5c49; color: #6ee7b7; }
+  :root:not([data-theme=light]) .act-btn.act-ok { background: #13351f; border-color: #235c37; color: #86efac; }
+  :root:not([data-theme=light]) .act-btn.act-warn { background: #362a10; border-color: #624d1e; color: #fcd34d; }
+}
+
+/* ---------- صفحه پرونده کامل شخص (person.php) ---------- */
+.p-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.p-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--c-line);
+  color: var(--c-text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .15s, border-color .15s;
+}
+.p-back:hover {
+  background: var(--c-tint);
+  border-color: color-mix(in srgb, var(--c-primary) 40%, var(--c-line));
+  text-decoration: none;
+}
+.p-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* کارت خلاصه (Hero) */
+.p-hero {
+  position: relative;
+  padding: 22px 24px 16px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.p-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(270deg, var(--c-primary), color-mix(in srgb, var(--c-accent, #f2b544) 80%, var(--c-primary)));
+}
+.p-hero-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.p-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--c-tint);
+  color: var(--c-primary);
+  border: 1px solid color-mix(in srgb, var(--c-primary) 24%, var(--c-line));
+}
+.p-avatar.legal {
+  background: color-mix(in srgb, #0f766e 12%, var(--surface));
+  color: #0f766e;
+  border-color: color-mix(in srgb, #0f766e 26%, var(--c-line));
+}
+:root[data-theme=dark] .p-avatar.legal { color: #5eead4; }
+
+.p-hero-main { flex: 1 1 250px; min-width: 0; }
+.p-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.p-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--c-text);
+}
+.p-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.p-type-badge.real {
+  background: var(--c-tint);
+  color: var(--c-primary-dark);
+}
+.p-type-badge.legal {
+  background: color-mix(in srgb, #0f766e 12%, var(--surface));
+  color: #0f766e;
+}
+:root[data-theme=dark] .p-type-badge.legal { color: #5eead4; }
+
+.p-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--c-line);
+  background: var(--surface-2);
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color .15s, background .15s;
+}
+.p-code-pill span { color: var(--c-muted); font-size: 11.5px; }
+.p-code-pill b { font-weight: 700; letter-spacing: .3px; }
+.p-code-pill:hover {
+  background: var(--c-tint);
+  border-color: color-mix(in srgb, var(--c-primary) 45%, var(--c-line));
+}
+.p-code-pill.copied {
+  background: var(--c-ok-bg, #e2f4ea);
+  border-color: var(--c-ok, #1d7a4d);
+  color: var(--c-ok, #1d7a4d);
+}
+.p-code-pill.copied b::after {
+  content: " ✓";
+  font-weight: 800;
+}
+
+.p-cat-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.p-cat-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--c-line);
+  color: var(--c-muted);
+}
+
+.p-kpis {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.p-kpi {
+  min-width: 78px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--c-line-soft);
+  text-decoration: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .15s, background .15s;
+}
+.p-kpi b {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--c-primary-dark);
+}
+.p-kpi span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+.p-kpi:hover {
+  background: var(--c-tint);
+  border-color: color-mix(in srgb, var(--c-primary) 40%, var(--c-line));
+}
+
+.p-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px 12px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--c-line-soft);
+}
+.p-meta-item {
+  background: var(--surface-2);
+  border: 1px solid var(--c-line-soft);
+  border-radius: 11px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.p-meta-item span {
+  font-size: 11.5px;
+  color: var(--c-muted);
+  font-weight: 600;
+}
+.p-meta-item b {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--c-text);
+  word-break: break-word;
+}
+.p-meta-wide { grid-column: 1 / -1; }
+
+.p-notes-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.p-note-box {
+  background: var(--surface-2);
+  border: 1px solid var(--c-line-soft);
+  border-right: 3px solid var(--c-primary);
+  border-radius: 11px;
+  padding: 10px 13px;
+}
+.p-note-box.internal {
+  background: color-mix(in srgb, var(--c-warn-bg, #fffbeb) 45%, var(--surface));
+  border-right-color: var(--c-warn, #d97706);
+}
+.p-note-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--c-muted);
+  margin-bottom: 3px;
+}
+.p-note-txt {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--c-text);
+}
+
+.p-hero-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid var(--c-line-soft);
+  font-size: 12px;
+}
+
+/* نوار تب‌های فضای کاری پرونده */
+.p-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  padding: 6px;
+  margin-bottom: 14px;
+  box-shadow: var(--sh);
+}
+.p-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+.p-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--c-muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.p-tab-btn:hover {
+  background: var(--c-tint);
+  color: var(--c-text);
+}
+.p-tab-btn.on {
+  background: var(--c-primary);
+  color: #fff;
+}
+.p-tab-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--c-muted);
+}
+.p-tab-btn.on .p-tab-cnt {
+  background: rgba(255,255,255,.22);
+  color: #fff;
+}
+/* چسبان ماندن نوار هدر بالای پاپ‌آپ (مانند پاپ‌آپ افزودن/ویرایش شخص) هنگام اسکرول محتوا */
+dialog.dlg-scroll > .dlg-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 3px 12px -4px rgba(0, 0, 0, .28);
+}
+
+.p-pane[hidden] { display: none !important; }
+.p-pane > .card,
+.p-pane > details.fold { margin-bottom: 0; }
+
+/* چیدمان دوتایی تماس و اشخاص مرتبط */
+.p-split {
+  display: grid;
+  grid-template-columns: minmax(260px, .92fr) minmax(320px, 1.3fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 860px) { .p-split { grid-template-columns: 1fr; } }
+
+.p-subcard { margin-bottom: 0; }
+.p-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.p-card-head h3 { margin: 0 !important; }
+
+/* لیست شماره‌های تماس */
+.p-phone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.p-phone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--c-line-soft);
+}
+.p-phone-row form { margin: 0; }
+.p-phone-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--c-strong);
+  text-decoration: none;
+  letter-spacing: .3px;
+}
+.p-phone-num:hover { text-decoration: underline; }
+
+.p-inline-add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+.p-inline-add input { flex: 1 1 auto; min-width: 0; }
+.p-inline-add .btn { flex: none; padding: 9px 14px; }
+
+.p-role-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--c-tint);
+  color: var(--c-primary-dark);
+}
+
+/* فرم تاشوی افزودن/ویرایش درون کارت‌ها و ماژول‌ها */
+.subform-box {
+  margin-top: 16px;
+  border: 1px dashed var(--c-line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+}
+.subform-box > summary {
+  list-style: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--c-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.subform-box > summary::-webkit-details-marker { display: none; }
+.subform-box > summary::after {
+  content: "+";
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-primary);
+}
+.subform-box[open] > summary {
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.subform-box[open] > summary::after { content: "−"; }
+.subform-box .stack label:first-of-type { margin-top: 6px; }
+.subform-foot {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+}
+.subform-foot .btn,
+.subform-foot .light {
+  width: auto !important;
+  margin-top: 0 !important;
+}
+
+.p-sum-line {
+  margin: 12px 0 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--c-tint);
+  color: var(--c-primary-dark);
+  font-size: 13.5px;
+}
+
+@media (max-width: 760px) {
+  .p-hero { padding: 16px; }
+  .p-name { font-size: 19px; }
+  .p-kpis { width: 100%; }
+  .p-kpi { flex: 1 1 80px; padding: 7px 8px; }
+  .p-tabs-bar { padding: 5px; }
+  .p-tab-btn { padding: 7px 10px; font-size: 12.5px; }
+}
+
+/* ---------- ماژول صورتجلسات و مصوبات (Module/meetings) ---------- */
+.mtg-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.mtg-sec-head h3 { margin: 0 !important; }
+.mtg-sec-head .hint { display: block; margin-top: 2px; }
+
+/* اعضای جلسه */
+.mtg-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mtg-members-list:empty { display: none; }
+.mtg-member-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--c-line-soft);
+}
+.mtg-member-name {
+  min-width: 150px;
+  flex: 1 1 170px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--c-strong);
+  text-decoration: none;
+}
+.mtg-member-name:hover { text-decoration: underline; }
+.mtg-member-row input[type="text"] {
+  flex: 1 1 200px;
+  min-width: 160px;
+  min-height: 34px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.mtg-member-row .mtg-rm-member { flex: none; }
+
+/* آیتم‌های دستور کار و مصوبات (قابل جابه‌جایی) */
+.mtg-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mtg-item-card {
+  background: var(--surface-2);
+  border: 1px solid var(--c-line);
+  border-right: 3px solid var(--c-primary);
+  border-radius: 13px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mtg-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mtg-num {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--c-tint);
+  color: var(--c-primary-dark);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.mtg-order-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mtg-move-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--c-line);
+  background: var(--surface);
+  color: var(--c-text);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .14s, border-color .14s, color .14s;
+}
+.mtg-move-btn:hover:not(:disabled) {
+  background: var(--c-tint);
+  border-color: var(--c-primary);
+  color: var(--c-primary-dark);
+}
+.mtg-move-btn:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.mtg-ai-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mtg-ai-wrap textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 58px;
+  line-height: 1.75;
+}
+.mtg-item-card .ai-bar { margin-top: 2px; }
+
+/* متادیتای هر مصوبه */
+.mtg-res-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(170px, 1fr));
+  gap: 10px 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--c-line);
+}
+.mtg-res-meta label {
+  margin-top: 0;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+}
+.mtg-res-assign-col { grid-column: 1 / -1; }
+
+.mtg-quick-members {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.mtg-quick-members:empty { display: none; }
+.mtg-qm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in srgb, var(--c-primary) 45%, var(--c-line));
+  background: var(--surface);
+  color: var(--c-primary-dark);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .14s, border-color .14s;
+}
+.mtg-qm-btn:hover {
+  background: var(--c-tint);
+  border-style: solid;
+}
+
+.mtg-mini-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mtg-mini-picker .finder {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 190px;
+}
+.mtg-res-results {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  margin-top: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  box-shadow: var(--sh-lg);
+}
+.mtg-res-results:empty { display: none; }
+.mtg-res-results div {
+  padding: 8px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.mtg-res-results div:last-child { border-bottom: 0; }
+.mtg-res-results div:hover { background: var(--c-tint); }
+.mtg-res-results .sr-hint {
+  cursor: default;
+  color: var(--c-muted);
+  font-size: 12.5px;
+}
+.mtg-res-results .sr-hint:hover { background: transparent; }
+
+.mtg-mini-picker .mtg-res-newperson {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 8px 13px;
+  font-size: 12.5px;
+  flex: none;
+}
+
+.mtg-res-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 6px;
+  border-top: 1px solid var(--c-line-soft);
+}
+.mtg-sms-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text);
+  cursor: pointer;
+}
+.mtg-sms-chk input[type="checkbox"] {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--c-primary);
+}
+
+/* چیپ‌های اشخاص (اعضا / مسئولان) */
+.mtg-chip-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.mtg-chip-list:empty { display: none; }
+.mtg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--c-tint);
+  border: 1px solid color-mix(in srgb, var(--c-primary) 26%, var(--c-line));
+  color: var(--c-primary-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mtg-chip-link:hover {
+  background: color-mix(in srgb, var(--c-primary) 16%, var(--surface));
+  text-decoration: none;
+}
+.mtg-chip-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c-primary) 18%, transparent);
+  color: var(--c-primary-dark);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.mtg-chip-x:hover {
+  background: var(--c-err, #b91c1c);
+  color: #fff;
+}
+
+/* نمای خواندن / چاپ صورتجلسه */
+.mtg-view-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mtg-view-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.mtg-ol {
+  margin: 0;
+  padding-right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mtg-ol li {
+  line-height: 1.8;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--c-line-soft);
+}
+.mtg-summary-view {
+  line-height: 1.95;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--c-line-soft);
+}
+
+/* نشانگرهای وضعیت و مهلت مصوبات */
+.mtg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.mtg-st-pending { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.mtg-st-done { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+.mtg-st-cancelled { background: var(--surface-2); border-color: var(--c-line); color: var(--c-muted); }
+
+.mtg-due-overdue { background: #fff5f5; border-color: #fecaca; color: #b91c1c; }
+.mtg-due-today { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+.mtg-due-soon { background: #fefce8; border-color: #fef08a; color: #a16207; }
+.mtg-due-normal { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.mtg-due-none,
+.mtg-due-closed { background: var(--surface-2); border-color: var(--c-line); color: var(--c-muted); }
+
+:root[data-theme=dark] .mtg-st-pending { background: #362a10; border-color: #624d1e; color: #fcd34d; }
+:root[data-theme=dark] .mtg-st-done { background: #13351f; border-color: #235c37; color: #86efac; }
+:root[data-theme=dark] .mtg-due-overdue { background: #3b191b; border-color: #6b2b2e; color: #fca5a5; }
+:root[data-theme=dark] .mtg-due-today { background: #3c2212; border-color: #7c421d; color: #fdba74; }
+:root[data-theme=dark] .mtg-due-soon { background: #362d10; border-color: #67551c; color: #fde047; }
+:root[data-theme=dark] .mtg-due-normal { background: #17284a; border-color: #2a4780; color: #93c5fd; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .mtg-st-pending { background: #362a10; border-color: #624d1e; color: #fcd34d; }
+  :root:not([data-theme=light]) .mtg-st-done { background: #13351f; border-color: #235c37; color: #86efac; }
+  :root:not([data-theme=light]) .mtg-due-overdue { background: #3b191b; border-color: #6b2b2e; color: #fca5a5; }
+  :root:not([data-theme=light]) .mtg-due-today { background: #3c2212; border-color: #7c421d; color: #fdba74; }
+  :root:not([data-theme=light]) .mtg-due-soon { background: #362d10; border-color: #67551c; color: #fde047; }
+  :root:not([data-theme=light]) .mtg-due-normal { background: #17284a; border-color: #2a4780; color: #93c5fd; }
+}
+
+@media (max-width: 760px) {
+  .mtg-res-meta { grid-template-columns: 1fr; }
+  .mtg-member-row { align-items: stretch; }
+}
+
+@media print {
+  .mtg-view-head .p-topbar-actions,
+  .act-btns { display: none !important; }
+  .mtg-badge { border-color: #999 !important; color: #111 !important; background: transparent !important; }
+}
+
+/* ---------- ماژول اتاق جلسات (گروه تلگرامی تمام‌صفحه با هدر و فوتر چسبان) ---------- */
+body.mr-room-page .main,
+.main:has(> .tg-shell) {
+  padding: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  width: 100%;
+}
+.tg-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--surface, #fff);
+  box-shadow: none;
+}
+.side-closed .tg-shell {
+  height: 100vh;
+  height: 100dvh;
+}
+.side-closed .tg-top {
+  padding-right: 54px;
+}
+.tg-top {
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface, #fff);
+  border-bottom: 1px solid var(--c-line);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, .08);
+}
+.tg-top-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.tg-group-av {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-primary-dark));
+}
+.tg-top-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--c-text);
+}
+.tg-top-meta {
+  font-size: 12px;
+  color: var(--c-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tg-top-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tg-top-actions button,
+.tg-top-actions a {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  font-size: 12.5px !important;
+  border-radius: 9px !important;
+}
+.tg-btn-stop {
+  background: #dc2626 !important;
+  color: #fff !important;
+  border-color: #dc2626 !important;
+}
+.tg-btn-stop:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+.tg-btn-ok {
+  background: var(--c-ok, #16a34a) !important;
+  border-color: var(--c-ok, #16a34a) !important;
+  color: #fff !important;
+}
+.tg-pin {
+  flex: none;
+  background: var(--surface-2, #f8faff);
+  border-bottom: 1px solid var(--c-line-soft);
+  padding: 7px 14px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.tg-pin:hover { background: var(--c-tint); }
+.tg-pin-txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.tg-stream {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #e4ebf5;
+  background-image: radial-gradient(rgba(62, 85, 183, .10) 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+}
+.tg-divider {
+  align-self: center;
+  background: rgba(15, 23, 42, .45);
+  color: #fff;
+  padding: 3px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+.tg-sys {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, .38);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 2px 0;
+}
+.tg-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  flex: none;
+  animation: cbMicPulse 1.1s ease-in-out infinite;
+}
+.tg-row {
+  display: flex;
+  gap: 9px;
+  align-items: flex-end;
+  max-width: min(760px, 92%);
+}
+.tg-row.in { align-self: flex-start; }
+.tg-row.out {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.tg-av {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+  flex-shrink: 0;
+  background: var(--c-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .14);
+}
+.tg-bubble {
+  background: var(--surface, #fff);
+  color: var(--c-text);
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 16px;
+  border-bottom-right-radius: 4px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .07);
+  line-height: 1.85;
+  font-size: 13.5px;
+  min-width: 170px;
+}
+.tg-row.out .tg-bubble {
+  background: #e2fbd7;
+  border-color: #bbf7d0;
+  border-radius: 16px;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 16px;
+}
+.tg-goal-bubble {
+  background: #fefce8 !important;
+  border-color: #fde68a !important;
+}
+.tg-typing-bubble {
+  background: var(--c-tint);
+}
+.tg-bhead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--c-line-soft);
+  flex-wrap: wrap;
+}
+.tg-bname { font-weight: 800; font-size: 12.5px; }
+.tg-bsub { font-size: 11px; color: var(--c-muted); }
+.tg-body { word-break: break-word; }
+.tg-body .mr-sec {
+  display: inline-block;
+  margin-top: 6px;
+  margin-bottom: 2px;
+  color: var(--c-primary-dark);
+  font-weight: 800;
+  font-size: 13px;
+}
+.tg-body .mr-b { font-weight: 700; color: var(--c-text); }
+.tg-bfoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--c-muted);
+}
+.tg-iso-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.tg-invite-card,
+.tg-res-card {
+  align-self: center;
+  width: 100%;
+  max-width: 740px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--c-line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, .14);
+}
+.tg-res-card { border-color: var(--c-ok, #16a34a); }
+.tg-invite-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tg-invite-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.tg-invite-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--c-line);
+  background: var(--surface-2, #f8fafc);
+  cursor: pointer;
+  transition: all .14s;
+}
+.tg-invite-item.on {
+  border-color: var(--c-primary);
+  background: var(--c-tint);
+}
+.tg-invite-item input { width: auto; margin: 0; flex: none; }
+.tg-more-specs { margin-top: 8px; }
+.tg-more-specs summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--c-primary-dark);
+}
+.tg-invite-foot {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+.tg-invite-foot button { width: auto; padding: 9px 22px; }
+.tg-comp {
+  flex: none;
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: var(--surface, #fff);
+  border-top: 1px solid var(--c-line);
+  padding: 10px 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  box-shadow: 0 -2px 10px -4px rgba(15, 23, 42, .06);
+}
+.tg-comp input[type=text] {
+  flex: 1;
+  border-radius: 999px;
+  padding: 9px 15px;
+  margin: 0;
+  border: 1px solid var(--c-line);
+}
+.tg-comp button {
+  border-radius: 999px;
+  padding: 9px 20px;
+  width: auto;
+  margin: 0;
+  flex: none;
+}
+.tg-chip-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.tg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--c-line);
+  background: var(--surface, #fff);
+  cursor: pointer;
+  font-size: 12.5px;
+  user-select: none;
+  transition: all .12s;
+}
+.tg-chip input { width: auto; margin: 0; }
+.tg-chip.on {
+  background: var(--c-tint);
+  border-color: var(--c-primary);
+  color: var(--c-primary-dark);
+  font-weight: 700;
+}
+.tg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.tg-dlg {
+  max-width: 700px;
+  width: 92%;
+  border-radius: 14px;
+  border: 1px solid var(--c-line);
+  background: var(--surface, #fff);
+  color: var(--c-text);
+  padding: 16px;
+}
+.tg-dlg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.mr-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--c-line-soft);
+  color: var(--c-text);
+}
+.mr-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.mr-tabs a {
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--c-line);
+  text-decoration: none;
+  color: var(--c-text);
+  background: var(--surface, #fff);
+  font-size: 13px;
+  font-weight: 600;
+}
+.mr-tabs a.on {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: #fff;
+}
+:root[data-theme=dark] .tg-stream {
+  background-color: #0e1621;
+  background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
+}
+:root[data-theme=dark] .tg-divider,
+:root[data-theme=dark] .tg-sys { background: rgba(255, 255, 255, .14); }
+:root[data-theme=dark] .tg-row.in .tg-bubble {
+  background: #182533;
+  border-color: #233242;
+}
+:root[data-theme=dark] .tg-row.out .tg-bubble {
+  background: #2b5278;
+  border-color: #35628d;
+  color: #fff;
+}
+:root[data-theme=dark] .tg-goal-bubble {
+  background: #2e2918 !important;
+  border-color: #6b5b26 !important;
+  color: #fef3c7 !important;
+}
+:root[data-theme=dark] .tg-iso-tag { background: #0c4a6e; color: #bae6fd; }
+:root[data-theme=dark] .tg-body .mr-sec { color: #93c5fd; }
+:root[data-theme=dark] .tg-body .mr-b { color: #f8fafc; }
+@media (max-width: 700px) {
+  .tg-shell {
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .tg-stream { padding: 12px 10px; }
+  .tg-row { max-width: 96%; }
+}

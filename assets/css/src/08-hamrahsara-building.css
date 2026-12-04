@@ -1,0 +1,14 @@
+/* ===== همراه‌سرا: نمای ساختمان ===== */
+:root{--f-s0:#07131d;--f-s1:#16394d;--f-s2:#3c6a73;--f-s3:#c9955c;--f-star:1;--f-orbh:.18;--f-cld:#9fbac4;--f-cldo:.14;--f-mtn:#0b2029;--f-mtno:.75;--f-nt0:.55;--f-nt1:.18;--f-nt2:.16;--f-vg:.45;--f-g0:#274a58;--f-g1:#10303b;--f-g2:#08181f;--f-halo:.42;--f-lit:1;--f-r0:#2b3033;--f-r1:#14181a;--f-w0:#6d7275;--f-w1:#4a4f52;--f-t1:#8fb3ab;--f-t2:#e6eeec;--f-t3:#9fc2c7;--f-t4:#cfe6e1}
+:root[data-theme=light]{--f-s0:#4f95cf;--f-s1:#86bde6;--f-s2:#c4e0f2;--f-s3:#f3ecd8;--f-star:0;--f-orbh:.55;--f-cld:#fff;--f-cldo:.75;--f-mtn:#7fa3ae;--f-mtno:.55;--f-nt0:.1;--f-nt1:.04;--f-nt2:0;--f-vg:.12;--f-g0:#8fc0d8;--f-g1:#4f8aa6;--f-g2:#2f6279;--f-halo:.12;--f-lit:.12;--f-r0:#585e61;--f-r1:#3d4245;--f-w0:#b4b8b8;--f-w1:#8f9494;--f-t1:#456b66;--f-t2:#16313a;--f-t3:#35585d;--f-t4:#16313a}
+.fac{width:100%;height:auto;display:block;border-radius:14px;box-shadow:var(--sh)}
+.fac text{font-family:Vazirmatn,Tahoma,sans-serif}
+.fac .suite{cursor:default}
+.fac,.fac *{transition:none}
+.hs-sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px}
+@media(max-width:520px){.hs-sites{grid-template-columns:minmax(0,1fr)}}
+.hs-site h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}.hs-site h3 span{font-size:13px;font-weight:600;color:var(--c-primary)}
+.hs-meter{height:8px;background:var(--c-bg);border-radius:6px;overflow:hidden;margin-bottom:14px;border:1px solid var(--c-line)}.hs-meter i{display:block;height:100%;background:linear-gradient(90deg,#e0b04a,#f6d98a);border-radius:6px}
+.hs-detail{margin-top:14px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--c-line);border-radius:12px;font-size:13.5px;line-height:1.9}
+.hs-tag{padding:3px 11px;border-radius:30px;font-size:12px;background:var(--c-warn-bg,#fdf3d6);color:var(--c-warn,#92660a);font-weight:600}.hs-tag.free{background:var(--c-ok-bg,#e8f7ee);color:var(--c-ok,#16794a)}
+.hs-wide{grid-column:1/-1}
